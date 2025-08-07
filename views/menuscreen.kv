@@ -1,0 +1,62 @@
+<MenuScreen>:
+    name: 'menu'
+
+    MDBottomNavigation:
+        panel_color: "#ffffff"
+        selected_color_background: "orange"
+        text_color_active: "orange"
+            
+
+        MDBottomNavigationItem:
+            name: 'home_screen'
+            text: 'Início'
+            icon: 'home-outline'
+
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: dp(10)
+                spacing: dp(10)
+
+                MDTextField: 
+                    id: search_input   
+                    mode: "round"
+                    icon_left: "magnify"
+                    hint_text_color_normal: "red"  
+                    text_color_normal: "red"   
+                    text_color_focus: "black"                     
+                    size_hint_x: 0.9
+                    size_hint_y: None  
+                    height: "48dp" 
+                    pos_hint: {"center_x": 0.5}
+                    on_text_validate: root.search_item(self) # chamado após o enter ser clicado
+                    # on_text: root.search_item(self) # chamado sempre que for digitado algo
+                    hint_text: "Digite e pressione <Enter>"  
+                                
+                MDScrollView:            
+                    do_scroll_x: False   
+                    
+                    MDList:
+                        id: menu_list               
+                        halign: "center"
+                        padding: 30
+                        spacing: 10
+            
+        MDBottomNavigationItem:
+            name: 'notificacao'
+            text: 'Notificações'
+            icon: 'bell-outline'
+
+            MDLabel:
+                text: 'Notificações'
+                halign: 'center'
+                
+        MDBottomNavigationItem:
+            name: 'you_screen'
+            text: 'Eu'
+            icon: 'account-outline'
+
+            MDLabel:
+                id: name_id
+                text: ''
+                halign: 'center'
+                

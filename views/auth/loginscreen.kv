@@ -1,0 +1,90 @@
+<LoginScreen>:
+    name: 'login'
+    MDFloatLayout:     
+
+        Image:
+            source: "img/172628_user_male_icon.png"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.8}
+            size_hint: 0.30, 0.30
+            canvas.before:
+                Color:
+                    rgb: 1, .85, .825, 1
+        
+        MDLabel:
+            text: "Bem Vindo!"
+            font_size: "30sp"
+            halign: "center"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.63}
+            theme_text_color: "Custom"
+            text_color: app.theme_cls.primary_color
+        
+        MDTextField:
+            id: username            
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            size_hint_x: 0.8
+            hint_text: "Digite seu usuário"
+            helper_text: "Digite um usuário válido"
+            helper_text_mode: "on_error"
+            on_text: self.text = self.text.replace(" ", "")
+            write_tab: False
+        
+        MDTextField:
+            id: password      
+            password: True      
+            pos_hint: {'center_x': 0.5, 'center_y': 0.37}
+            size_hint_x: 0.8
+            hint_text: "Digite sua senha"
+            helper_text: "Digite uma senha válida"
+            helper_text_mode: "on_error"
+            on_text: self.text = self.text.replace(" ", "")
+            write_tab: False
+
+        MDIconButton:
+            icon: "eye-off"
+            pos_hint: {'center_y': .37}
+            pos: password.width , 0
+            theme_text_color: "Hint"
+            on_release: 
+                self.icon = "eye" if self.icon == "eye-off" else "eye-off"
+                password.password = False if password.password is True else True
+
+        
+        MDRectangleFlatIconButton:
+            id: 'btn_entrar'
+            text: "Entrar"
+            text_color: 'white'
+            md_bg_color: 'black'
+            pos_hint: {'center_x': 0.5, 'center_y': 0.25}
+            size_hint: 0.79, 0.065
+            on_release: 
+                root.logar(username.text, password.text)
+            
+        
+        MDRectangleFlatIconButton:
+            id: 'btn_registrar'
+            text: "Cadastre-se"
+            text_color: 'white'
+            md_bg_color: 'black'
+            pos_hint: {'center_x': 0.5, 'center_y': 0.16}
+            size_hint: 0.79, 0.065
+            on_press: 
+                app.root.current = 'register'            
+            
+          
+        MDTextButton:    
+            text: "Esqueci minha senha"          
+            font_size: "15sp"
+            pos_hint: {"center_x": .5, "center_y": .10}
+            halign: "center"
+            color: 120/255, 120/255, 120/255, 1     
+            on_release: app.root.current = 'forgetpass'
+        
+        # MDLabel:
+        #     id: error_message
+        #     text: "**Usuário ou senha inválidos"
+        #     font_size: "12sp"
+        #     halign: "center"
+        #     pos_hint: {'center_x': .5, 'center_y': 0.05}
+        #     theme_text_color: "Custom"
+        #     text_color: 'red'
+        #     opacity: 0.0

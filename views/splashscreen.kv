@@ -1,0 +1,35 @@
+<SplashScreen>:
+    name: 'splash'
+    MDFloatLayout:
+        
+        MDLabel:
+            text: "ADAPEC-TO"
+            font_size: "50sp"
+            halign: "center"
+            pos_hint: {'center_x': 0.54,'center_y': 0.6}
+            theme_text_color: "Custom"
+            text_color: 'blue'
+
+        MDLabel:
+            text: "Vegetal"
+            font_size: "35sp"
+            halign: "center"
+            pos_hint: {'center_x': 0.5,'center_y': 0.28}
+            theme_text_color: "Custom"
+            text_color: app.theme_cls.primary_color
+
+        MDLabel:
+            text: "Gestão de Termos de Fiscalização"
+            font_size: "13sp"
+            halign: "center"
+            pos_hint: {'center_x': 0.5,'center_y': 0.21}
+            theme_text_color: "Custom"
+            text_color: app.theme_cls.primary_color
+
+        MDIconButton:
+            icon: "chevron-right"
+            user_font_size: "45sp"
+            pos_hint: {'center_x': 0.5, 'center_y': 0.12}
+            on_press: app.root.current = 'login'
+            theme_text_color: "Custom"
+            text_color: 'blue'

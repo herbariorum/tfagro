@@ -1,0 +1,68 @@
+<ForgetScreen>:
+    name: 'forgetpass'
+    MDScreen:
+        # md_bg_color: 188/255, 227/255, 217/255, 1
+        MDTopAppBar:
+            title: 'Voltar'
+            type_height: "small"           
+            left_action_items: [['arrow-left', lambda x: root.return_to_login()]]
+            pos_hint: {'center_x': 0.5, 'center_y': .95}
+
+        MDBoxLayout:
+            orientation: 'vertical'  
+            adaptive_height: True
+            spacing: "20dp"
+            size_hint_x: .9
+            pos_hint: {"center_x": .5, "center_y": .5}    
+
+            MDLabel:
+                text: "Redefinir Senha"
+                font_size: "18sp"
+                halign: "center"                
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                bold: True
+                pos_hint: {'center_y': .9}
+            
+            MDTextField:
+                id: username
+                font_size: "20dp"
+                size_hint_x: .85
+                write_tab: False
+                on_text: self.text = self.text.replace(" ", "")
+                pos_hint: {'center_x': .5, 'center_y': .55}
+                hint_text: 'Entre com seu email'
+                helper_text: "Entre com um email válido"
+                helper_text_mode: "on_error"
+                icon_left: "card-account-mail"
+
+            ClickableTextField:
+                id: password
+                size_hint_x: .85
+                font_size: "20dp"
+                pos_hint: {'center_x': .5, 'center_y': .45}
+                hint_text: 'Entre com uma nova senha'
+                helper_text: "Entre com uma senha válida"
+                
+
+            MDRectangleFlatIconButton:
+                id: 'btn_registrar'
+                text: "Redefinir"
+                text_color: 'white'
+                md_bg_color: 'black'
+                icon: 'check'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.25}
+                size_hint_x: 0.85
+                on_release: 
+                    root.redefinir(username.text, password.ids.text_field.text)
+                
+            # MDLabel:
+            #     id: error_message
+            #     text: "**Preencha todos os campos"
+            #     font_size: "12sp"
+            #     halign: "center"
+            #     pos_hint: {'center_x': .5, 'center_y': 0.05}
+            #     size_hint_x: 0.85
+            #     theme_text_color: "Custom"
+            #     text_color: 'red'
+            #     opacity: 0.0  
